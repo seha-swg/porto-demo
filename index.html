@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurholis Seha | Data Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf6e3;
+            --accent-color: #00ff66; /* Neon Green */
+            --secondary-color: #ff3366; /* Electric Pink */
+            --border-color: #000000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Lexend', sans-serif;
+            color: var(--border-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .neo-brutal {
+            border: 3px solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .neo-brutal:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px var(--border-color);
+        }
+
+        .neo-brutal-btn {
+            background-color: var(--accent-color);
+            padding: 1rem 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            cursor: pointer;
+        }
+
+        .neo-brutal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        /* Hero Parallax Canvas */
+        #hero-canvas {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 10;
+        }
+
+        .hero-text-overlay {
+            position: relative;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .section-title {
+            background: var(--secondary-color);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transform: rotate(-2deg);
+            margin-bottom: 2rem;
+        }
+
+        code, .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Scroll Progress Bar */
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background: var(--secondary-color);
+            z-index: 100;
+            border-bottom: 2px solid #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center pointer-events-none">
+        <div class="neo-brutal bg-white p-3 font-black text-xl pointer-events-auto">NS.DE</div>
+        <div class="flex gap-4 pointer-events-auto">
+            <a href="#about" class="neo-brutal bg-yellow-300 p-2 px-4 font-bold">Tentang</a>
+            <a href="#work" class="neo-brutal bg-blue-400 p-2 px-4 font-bold text-white">Kerja</a>
+        </div>
+    </nav>
+
+    <!-- Parallax Hero Section -->
+    <section class="relative h-[400vh] bg-black">
+        <canvas id="hero-canvas"></canvas>
+        <div class="absolute inset-0 flex items-center justify-center hero-text-overlay">
+            <div class="text-center p-10">
+                <h1 class="text-6xl md:text-8xl font-black text-white uppercase tracking-tighter" style="text-shadow: 6px 6px 0px #ff3366;">
+                    Nurholis Seha
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl bg-white neo-brutal inline-block px-4 py-2 font-bold pointer-events-auto">
+                    DATA ENGINEER // PIPELINE ARCHITECT
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections Wrapper -->
+    <main class="relative z-30 bg-[#fdf6e3] border-t-8 border-black">
+        
+        <!-- About Section -->
+        <section id="about" class="py-20 px-6 max-w-6xl mx-auto">
+            <h2 class="section-title text-3xl font-black text-white uppercase">Pendidikan & Profil</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
+                <div class="neo-brutal bg-white p-8">
+                    <h3 class="text-2xl font-black mb-4 underline">Latar Belakang</h3>
+                    <p class="leading-relaxed">
+                        Seorang Data Engineer yang berfokus pada skalabilitas dan efisiensi pengolahan data. Berpengalaman dalam merancang arsitektur data dari nol hingga tahap produksi.
+                    </p>
+                </div>
+                <div class="neo-brutal bg-yellow-200 p-8">
+                    <h3 class="text-2xl font-black mb-4 underline">Pendidikan</h3>
+                    <ul class="space-y-4 font-bold">
+                        <li>🎓 S1 Informatika - Universitas Indonesia (2016-2020)</li>
+                        <li>📜 GCP Certified Professional Data Engineer</li>
+                        <li>📜 AWS Solutions Architect Associate</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (Neo-Brutalism Tag Style) -->
+        <section class="py-20 px-6 bg-white border-y-4 border-black">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title text-3xl font-black text-white uppercase bg-blue-500">Keahlian Teknis</h2>
+                <div class="flex flex-wrap gap-4 mt-10">
+                    <span class="neo-brutal bg-green-400 p-3 px-6 font-black text-xl">PYTHON</span>
+                    <span class="neo-brutal bg-blue-400 p-3 px-6 font-black text-xl text-white">SQL (POSTGRES)</span>
+                    <span class="neo-brutal bg-yellow-400 p-3 px-6 font-black text-xl">APACHE SPARK</span>
+                    <span class="neo-brutal bg-purple-400 p-3 px-6 font-black text-xl text-white">KAFKA</span>
+                    <span class="neo-brutal bg-red-400 p-3 px-6 font-black text-xl text-white">AIRFLOW</span>
+                    <span class="neo-brutal bg-pink-400 p-3 px-6 font-black text-xl">SNOWFLAKE</span>
+                    <span class="neo-brutal bg-gray-800 p-3 px-6 font-black text-xl text-white">DOCKER</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section id="work" class="py-20 px-6 max-w-6xl mx-auto">
+            <h2 class="section-title text-3xl font-black text-white uppercase">Pengalaman Kerja</h2>
+            
+            <div class="space-y-12 mt-10">
+                <!-- Job 1 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="neo-brutal bg-white p-4 font-black text-2xl shrink-0 min-w-[200px] text-center rotate-2">
+                        2022 - SKRG
+                    </div>
+                    <div class="neo-brutal bg-white p-8 w-full">
+                        <h3 class="text-2xl font-black">Senior Data Engineer @ DataFlow Solutions</h3>
+                        <p class="mono mt-2 text-gray-600 mb-4">> stack: Airflow, AWS, dbt</p>
+                        <ul class="list-disc list-inside space-y-2 font-medium">
+                            <li>Mengoptimalkan pipeline ETL yang menangani 50TB data bulanan.</li>
+                            <li>Migrasi sistem on-prem ke Redshift, mengurangi latency data sebesar 45%.</li>
+                            <li>Mentoring tim junior dalam implementasi Best Practice SQL.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="neo-brutal bg-white p-4 font-black text-2xl shrink-0 min-w-[200px] text-center -rotate-2">
+                        2020 - 2022
+                    </div>
+                    <div class="neo-brutal bg-white p-8 w-full">
+                        <h3 class="text-2xl font-black">Data Engineer @ ByteLogic Tech</h3>
+                        <p class="mono mt-2 text-gray-600 mb-4">> stack: Python, Spark, Hadoop</p>
+                        <ul class="list-disc list-inside space-y-2 font-medium">
+                            <li>Membangun data warehouse internal untuk departemen analitik.</li>
+                            <li>Mengotomatisasi pelaporan harian menggunakan Python scripts.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer class="bg-black text-white py-20 px-6 text-center">
+            <h2 class="text-5xl font-black mb-10 tracking-tighter">SIAP MEMBANGUN <span class="text-yellow-400 underline">INFRASTRUKTUR DATA?</span></h2>
+            <button class="neo-brutal-btn text-black bg-white hover:bg-yellow-400" onclick="alert('Email dikirim ke nurholis@example.com')">
+                HUBUNGI SAYA SEKARANG
+            </button>
+            <p class="mt-10 mono text-gray-500">© 2024 NURHOLIS SEHA. MADE WITH BRUTALISM.</p>
+        </footer>
+    </main>
+
+    <script>
+        // --- LOGIKA PARALLAX IMAGE SEQUENCE ---
+        const canvas = document.getElementById('hero-canvas');
+        const context = canvas.getContext('2d');
+        const frameCount = 95; // 00 sampai 94
+
+        // Generate URL untuk frame
+        const currentFrame = index => (
+            `https://jdogqhygayueqlfbzuzk.supabase.co/storage/v1/object/public/portfolio/frame_${index.toString().padStart(2, '0')}_delay-0.042s.webp`
+        );
+
+        const images = [];
+        const airbnb = { frame: 0 };
+
+        // Preload images
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+
+        // Setup Canvas Size
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            render();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function render() {
+            const img = images[airbnb.frame];
+            if (!img) return;
+
+            // Logika Center Crop (Cover)
+            const canvasAspect = canvas.width / canvas.height;
+            const imgAspect = img.width / img.height;
+            let drawWidth, drawHeight, offsetX, offsetY;
+
+            if (canvasAspect > imgAspect) {
+                drawWidth = canvas.width;
+                drawHeight = canvas.width / imgAspect;
+                offsetX = 0;
+                offsetY = (canvas.height - drawHeight) / 2;
+            } else {
+                drawWidth = canvas.height * imgAspect;
+                drawHeight = canvas.height;
+                offsetX = (canvas.width - drawWidth) / 2;
+                offsetY = 0;
+            }
+
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        }
+
+        // Scroll Logic
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const maxScroll = (window.innerHeight * 3); // Karena h-[400vh]
+            const scrollFraction = Math.max(0, Math.min(1, scrollTop / maxScroll));
+            
+            const frameIndex = Math.min(
+                frameCount - 1,
+                Math.floor(scrollFraction * frameCount)
+            );
+
+            // Update frame & progress bar
+            airbnb.frame = frameIndex;
+            document.getElementById('progress').style.width = (scrollFraction * 100) + '%';
+            
+            requestAnimationFrame(render);
+        });
+
+        // Initial draw after first image loads
+        images[0].onload = render;
+    </script>
+</body>
+</html>
